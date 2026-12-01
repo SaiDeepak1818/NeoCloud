@@ -1,0 +1,2074 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   NEXUS v3 DESIGN SYSTEM (Q Labs / iamneo · CEREBRO Command-Centre)
+   Required root: wrap UI in <div class="nx3"> (add .light for light theme).
+   ============================================================================ */
+
+:root,
+.nx3 {
+  /* Accent — Nexus Green */
+  --ac: #22D3A5;
+  --ac-deep: #0EA47C;
+  --ac-dim: rgba(34, 211, 165, 0.12);
+  --ac-brd: rgba(34, 211, 165, 0.30);
+  --glow: rgba(34, 211, 165, 0.30);
+  --on-ac: #04150f;
+
+  /* Semantic & Series */
+  --ok: #22c55e;
+  --warn: #eab308;
+  --bad: #ef4444;
+  --blue: #60a5fa;
+  --orange: #f97316;
+  --purple: #a855f7;
+  --cyan: #06b6d4;
+  --pink: #ec4899;
+
+  /* Neon & Loader */
+  --neon-green: #22D3A5;
+  --neon-yellow: #F5C542;
+  --neon-red: #EF4444;
+  --neon-purple: #A855F7;
+  --neon-orange: #FB923C;
+  --wilp: #6366F1;
+  --loop: 2.6s;
+  --neon: #22D3A5;
+  --neon-soft: #8bf5d2;
+  --neon-core: #eafff6;
+  --draw-stroke: #eafff6;
+  --grid-c: rgba(34, 211, 165, 0.07);
+  --track-op: 0.13;
+  --stage-bg: radial-gradient(120% 120% at 50% 50%, #15142e 0%, #07070f 70%);
+
+  /* Surfaces — Dark (default) */
+  --bg: #0B0D12;
+  --bg2: #0F1117;
+  --bg3: #141720;
+  --bg4: #1E2230;
+  --brd: #252836;
+  --grid: #20242f;
+
+  /* Text */
+  --tx: #EEF0F8;
+  --tx2: #7A8398;
+  --tx3: #5A6080;
+
+  /* Shadows & Glass */
+  --shadow: rgba(0, 0, 0, 0.6);
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+  --glass-brd: rgba(255, 255, 255, 0.09);
+  --glass-brd-hi: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-shadow-hi: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--ac-brd), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  /* Semantic Surface & Role Aliases */
+  --surface-page: var(--bg);
+  --surface-chrome: var(--bg2);
+  --surface-card: var(--bg2);
+  --surface-inset: var(--bg3);
+  --surface-popover: var(--bg4);
+  --text-body: var(--tx);
+  --text-label: var(--tx2);
+  --text-hint: var(--tx3);
+  --border-hairline: var(--brd);
+  --action-primary: var(--ac);
+  --status-success: var(--ac);
+  --status-warning: var(--warn);
+  --status-danger: var(--bad);
+  --status-info: var(--cyan);
+
+  /* Typography */
+  --sans: 'Nunito', 'Avenir Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
+  --fs-title: 23px;
+  --fs-modal-title: 18px;
+  --fs-stat: 27px;
+  --fs-metric: 20px;
+  --fs-body: 13.5px;
+  --fs-ui: 13px;
+  --fs-sub: 14px;
+  --fs-card-title: 12.5px;
+  --fs-meta: 12px;
+  --fs-label: 11px;
+  --fs-badge: 10.5px;
+  --fs-micro: 9.5px;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+  --ls-title: -0.01em;
+  --ls-card-title: 0.08em;
+  --ls-label: 0.07em;
+  --ls-stat-label: 0.09em;
+  --ls-micro: 0.1em;
+
+  /* Spacing & Radii */
+  --sp-page: 24px 30px 60px;
+  --page-max: 1440px;
+  --page-gap: 18px;
+  --grid-gap: 14px;
+  --card-pad: 18px 20px;
+  --stat-pad: 16px 18px;
+  --rail-w: 64px;
+  --r-badge: 4px;
+  --r-chip: 6px;
+  --r-xs: 7px;
+  --r-input: 9px;
+  --r-btn: 9px;
+  --r-nav: 10px;
+  --r-metric: 10px;
+  --r-card: 14px;
+  --r-modal: 16px;
+  --r-pill: 999px;
+
+  /* Shadows & Blurs */
+  --shadow-btn-hover: 0 6px 18px var(--glow);
+  --shadow-logo: 0 0 12px var(--glow);
+  --shadow-focus: 0 0 0 3px var(--ac-dim);
+  --shadow-pop: 0 16px 40px var(--shadow);
+  --blur-glass: blur(18px);
+  --blur-overlay: blur(4px);
+}
+
+/* Light theme mirror */
+.nx3.light {
+  --ac-dim: rgba(14, 164, 124, 0.10);
+  --ac-brd: rgba(14, 164, 124, 0.32);
+  --glow: rgba(14, 164, 124, 0.25);
+  --bg: #F0F2F8;
+  --bg2: #F8FAFC;
+  --bg3: #EEF1F7;
+  --bg4: #E2E8F0;
+  --brd: #E2E8F0;
+  --grid: #D8DEEA;
+  --tx: #0F172A;
+  --tx2: #64748B;
+  --tx3: #94A3B8;
+  --shadow: rgba(15, 23, 42, 0.14);
+  --glass-bg: linear-gradient(135deg, #FFFFFF 0%, #FBFDFF 100%);
+  --glass-brd: #E2E8F0;
+  --glass-brd-hi: #CBD5E1;
+  --glass-shadow: 0 8px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 #fff;
+  --glass-shadow-hi: 0 12px 34px rgba(15, 23, 42, 0.13), 0 0 0 1px var(--ac-brd), inset 0 1px 0 #fff;
+  --draw-stroke: var(--neon);
+  --grid-c: rgba(14, 164, 124, 0.08);
+  --track-op: 0.32;
+  --stage-bg: radial-gradient(120% 120% at 50% 50%, #f5f5fc 0%, #e6e6f1 75%);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+}
+
+.nx3 {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nx3 ::selection {
+  background: var(--ac-dim);
+  color: var(--ac);
+}
+
+.nx3 .mono,
+.nx3 code,
+.nx3 pre {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Class-less SVGs inside .nx3 track font size */
+.nx3 svg:not([class]) {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+/* Scrollbars */
+.nx3 ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.nx3 ::-webkit-scrollbar-track {
+  background: var(--bg2);
+}
+.nx3 ::-webkit-scrollbar-thumb {
+  background: var(--brd);
+  border-radius: 3px;
+}
+.nx3 ::-webkit-scrollbar-thumb:hover {
+  background: var(--tx3);
+}
+
+/* ============================================================================
+   LAYOUT SHELL: 64px Rail + Scrolling Body + Page Container
+   ============================================================================ */
+.nx3 .n-app {
+  display: flex;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--tx);
+}
+
+.nx3 .n-sb {
+  width: var(--rail-w);
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--brd);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  z-index: 45;
+  user-select: none;
+}
+
+.nx3 .n-sb-top,
+.nx3 .n-sb-bot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.nx3 .n-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-nav);
+  background: #ffffff;
+  border: 1.5px solid var(--ac);
+  box-shadow: var(--shadow-logo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--fw-black) 16px/1 var(--sans);
+  color: var(--on-ac);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.nx3 .n-logo:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px var(--glow);
+}
+
+.nx3 .n-sb-div {
+  width: 28px;
+  height: 1px;
+  background: var(--brd);
+  margin: 4px 0;
+}
+
+.nx3 .n-nav {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-nav);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.nx3 .n-nav svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+}
+.nx3 .n-nav:hover {
+  background: var(--bg3);
+  color: var(--tx);
+}
+.nx3 .n-nav.on {
+  background: var(--ac-dim);
+  color: var(--ac);
+  border-color: var(--ac-brd);
+}
+.nx3 .n-nav.locked {
+  color: var(--tx3);
+  opacity: 0.65;
+}
+.nx3 .n-nav.locked:hover {
+  color: var(--bad);
+  background: rgba(239, 68, 68, 0.08);
+}
+.nx3 .n-nav:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.nx3 .n-nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: var(--r-pill);
+  background: var(--ac);
+  color: var(--on-ac);
+  font: var(--fw-extrabold) 9.5px/15px var(--mono);
+  text-align: center;
+}
+.nx3 .n-nav .n-tip,
+.nx3 .n-logo .n-tip {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  background: var(--bg4);
+  color: var(--tx);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-xs);
+  padding: 5px 10px;
+  font: var(--fw-bold) 12px/1.2 var(--sans);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-pop);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 80;
+}
+.nx3 .n-nav:hover .n-tip,
+.nx3 .n-logo:hover .n-tip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.nx3 .n-sync .spin {
+  display: flex;
+  animation: nx-spin 0.9s linear infinite;
+}
+
+/* Rail Foot — Theme Pill + Profile Tile (Suite Blue per Nexus Spec) + Version */
+.nx3 .ql-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--brd);
+  width: 44px;
+}
+
+.nx3 .ql-foot-theme {
+  width: 30px;
+  height: 54px;
+  border-radius: var(--r-pill);
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.nx3 .ql-foot-theme:hover {
+  border-color: var(--ac-brd);
+}
+.nx3 .ql-foot-knob {
+  position: absolute;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-pill);
+  background: var(--ac);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nx3 .ql-foot-knob.up {
+  top: 3px;
+  transform: translateY(0);
+}
+.nx3 .ql-foot-knob.down {
+  top: 3px;
+  transform: translateY(24px);
+}
+.nx3 .ql-foot-ic {
+  width: 14px;
+  height: 14px;
+  position: relative;
+  z-index: 1;
+  color: var(--tx2);
+  transition: color 0.15s ease;
+}
+.nx3 .ql-foot-ic.on {
+  color: var(--on-ac);
+}
+
+.nx3 .ql-foot-av {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-nav);
+  background: #0325BD;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font: var(--fw-extrabold) 11px/1 var(--sans);
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.nx3 .ql-foot-av:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(3, 37, 189, 0.45);
+}
+
+.nx3 .ql-foot-ver {
+  font: var(--fw-semibold) 9.5px/1 var(--mono);
+  color: var(--tx3);
+  letter-spacing: 0.04em;
+}
+
+/* Scrolling Body + Page Container */
+.nx3 .n-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.nx3 .n-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.nx3 .n-page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--sp-page);
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-gap);
+  animation: n-fade 0.3s ease both;
+}
+
+/* ============================================================================
+   PAGE HEADER, TABS, METABAR, BREADCRUMBS
+   ============================================================================ */
+.nx3 .n-phead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.nx3 .n-title {
+  font: var(--fw-black) var(--fs-title)/1.2 var(--sans);
+  letter-spacing: var(--ls-title);
+  color: var(--tx);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nx3 .n-title b {
+  color: var(--ac);
+}
+
+.nx3 .n-sub {
+  margin-top: 4px;
+  font: var(--fw-semibold) var(--fs-sub)/1.4 var(--sans);
+  color: var(--tx2);
+}
+
+.nx3 .n-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.nx3 .n-phead-tabs {
+  display: flex;
+  align-items: center;
+}
+
+.nx3 .n-why {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: var(--tx3);
+  cursor: help;
+  position: relative;
+  outline: none;
+}
+.nx3 .n-why:hover,
+.nx3 .n-why:focus-visible {
+  color: var(--ac);
+}
+.nx3 .n-why svg {
+  width: 15px;
+  height: 15px;
+}
+
+.nx3 .n-ttip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--bg4);
+  color: var(--tx);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-xs);
+  padding: 6px 10px;
+  font: var(--fw-semibold) 11.5px/1.4 var(--sans);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: var(--shadow-pop);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 90;
+}
+.nx3 .n-ttip.wrap {
+  white-space: normal;
+  width: 260px;
+  text-align: left;
+}
+.nx3 .n-why:hover .n-ttip,
+.nx3 .n-why:focus-visible .n-ttip,
+.nx3 .n-tbtn:hover .n-ttip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Segmented PaneTabs */
+.nx3 .n-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-btn);
+  gap: 2px;
+}
+.nx3 .n-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--tx2);
+  font: var(--fw-bold) 12px/1 var(--sans);
+  padding: 6px 11px;
+  border-radius: var(--r-xs);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.nx3 .n-seg button:hover {
+  color: var(--tx);
+}
+.nx3 .n-seg button.on {
+  background: var(--ac);
+  color: var(--on-ac);
+  font-weight: var(--fw-extrabold);
+}
+
+/* Underline SubTabs */
+.nx3 .n-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--brd);
+  overflow-x: auto;
+}
+.nx3 .n-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--tx2);
+  font: var(--fw-bold) 12.5px/1.2 var(--sans);
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nx3 .n-tabs button:hover {
+  color: var(--tx);
+}
+.nx3 .n-tabs button.on {
+  color: var(--ac);
+  border-bottom-color: var(--ac);
+  font-weight: var(--fw-extrabold);
+}
+.nx3 .n-tabs-aside {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+/* MetaBar & Crumb */
+.nx3 .n-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.nx3 .n-meta-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tx2);
+  font: var(--fw-semibold) var(--fs-meta)/1.2 var(--sans);
+}
+.nx3 .n-meta-i svg {
+  width: 14px;
+  height: 14px;
+  color: var(--tx3);
+}
+.nx3 .n-meta-v {
+  color: var(--tx);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.nx3 .n-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--fw-bold) 12px/1 var(--sans);
+  color: var(--tx2);
+}
+.nx3 .n-crumb b {
+  color: var(--tx);
+  font-family: var(--mono);
+}
+.nx3 .n-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--brd);
+  background: var(--bg2);
+  color: var(--tx);
+  font: var(--fw-bold) 12px/1 var(--sans);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.nx3 .n-back:hover {
+  border-color: var(--ac-brd);
+  color: var(--ac);
+}
+
+/* ============================================================================
+   CARDS, GLASS STAT TILES & GRIDS
+   ============================================================================ */
+.nx3 .n-card {
+  background: var(--bg2);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-card);
+  padding: var(--card-pad);
+  transition: border-color 0.18s ease;
+}
+.nx3 .n-card.hover:hover {
+  border-color: var(--ac-brd);
+}
+
+.nx3 .n-chd {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.nx3 .n-ct {
+  font: var(--fw-extrabold) var(--fs-card-title)/1.2 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-card-title);
+  color: var(--tx2);
+}
+.nx3 .n-cs {
+  font: var(--fw-semibold) 12px/1.4 var(--sans);
+  color: var(--tx3);
+  margin-top: 3px;
+}
+.nx3 .n-eyebrow {
+  font: var(--fw-extrabold) 10px/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-micro);
+  color: var(--tx3);
+}
+
+/* Grids */
+.nx3 .n-stats,
+.nx3 .n-grid,
+.nx3 .n-two,
+.nx3 .n-three {
+  display: grid;
+  gap: var(--grid-gap);
+}
+.nx3 .n-4up {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.nx3 .n-3up {
+  grid-template-columns: 1.35fr 1fr 1fr;
+}
+.nx3 .n-2up {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nx3 .n-two {
+  grid-template-columns: 1.65fr 1fr;
+}
+.nx3 .n-three {
+  grid-template-columns: 1.15fr 1.35fr 1fr;
+}
+
+@media (max-width: 1120px) {
+  .nx3 .n-4up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nx3 .n-3up,
+  .nx3 .n-two,
+  .nx3 .n-three { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nx3 .n-4up,
+  .nx3 .n-2up { grid-template-columns: 1fr; }
+  .nx3 .n-page { padding: 16px 16px 40px; }
+}
+
+/* Glass Stat Tiles */
+.nx3 .n-stat {
+  position: relative;
+  overflow: hidden;
+  padding: var(--stat-pad);
+  border-radius: var(--r-card);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-brd);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.nx3 .n-stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ac), transparent 85%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.nx3 .n-stat:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-brd-hi);
+  box-shadow: var(--glass-shadow-hi);
+}
+.nx3 .n-stat:hover::before {
+  opacity: 1;
+}
+.nx3 .n-stat-l {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: var(--fw-extrabold) var(--fs-label)/1.2 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-stat-label);
+  color: var(--tx2);
+}
+.nx3 .n-stat-l svg {
+  width: 16px;
+  height: 16px;
+  color: var(--tx3);
+}
+.nx3 .n-stat-v {
+  margin-top: 10px;
+  font: var(--fw-bold) var(--fs-stat)/1.1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--tx);
+  letter-spacing: -0.02em;
+}
+.nx3 .n-stat-v small {
+  font-size: 14px;
+  color: var(--tx2);
+  margin-left: 2px;
+}
+.nx3 .n-stat-s {
+  margin-top: 7px;
+  font: var(--fw-semibold) 11.5px/1.3 var(--sans);
+  color: var(--tx3);
+}
+
+.nx3 .n-metric {
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-metric);
+  padding: 12px 14px;
+}
+.nx3 .n-metric .mv {
+  font: var(--fw-bold) var(--fs-metric)/1.15 var(--mono);
+  color: var(--tx);
+}
+.nx3 .n-metric .mk {
+  margin-top: 4px;
+  font: var(--fw-extrabold) 10.5px/1.2 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  color: var(--tx2);
+}
+
+/* ============================================================================
+   BUTTONS, TOOLBAR, ACTION MENU, BADGES, AVATARS
+   ============================================================================ */
+.nx3 .n-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--ac);
+  background: var(--ac);
+  color: var(--on-ac);
+  font: var(--fw-extrabold) var(--fs-ui)/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.nx3 .n-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-btn-hover);
+}
+.nx3 .n-btn.sm {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+.nx3 .n-btn.ghost {
+  background: var(--bg3);
+  border-color: var(--brd);
+  color: var(--tx);
+}
+.nx3 .n-btn.ghost:hover:not(:disabled) {
+  border-color: var(--ac-brd);
+  color: var(--ac);
+  background: var(--ac-dim);
+  box-shadow: none;
+}
+.nx3 .n-btn.danger {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--bad);
+}
+.nx3 .n-btn.danger:hover:not(:disabled) {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.32);
+}
+.nx3 .n-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.nx3 .n-xs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--ac-brd);
+  background: var(--ac-dim);
+  color: var(--ac);
+  font: var(--fw-extrabold) 11.5px/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.nx3 .n-xs svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.9;
+}
+.nx3 .n-xs:hover:not(:disabled) {
+  background: var(--ac);
+  color: var(--on-ac);
+}
+.nx3 .n-xs.ico {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+.nx3 .n-xs.mute {
+  background: var(--bg3);
+  border-color: var(--brd);
+  color: var(--tx2);
+}
+.nx3 .n-xs.mute:hover:not(:disabled) {
+  border-color: var(--ac-brd);
+  color: var(--ac);
+  background: var(--ac-dim);
+}
+.nx3 .n-xs.warn {
+  background: rgba(234, 179, 8, 0.12);
+  border-color: rgba(234, 179, 8, 0.32);
+  color: var(--warn);
+}
+.nx3 .n-xs.warn:hover:not(:disabled) {
+  background: var(--warn);
+  color: #0b0d12;
+}
+.nx3 .n-xs.danger {
+  background: rgba(239, 68, 68, 0.10);
+  border-color: rgba(239, 68, 68, 0.30);
+  color: var(--bad);
+}
+.nx3 .n-xs.danger:hover:not(:disabled) {
+  background: var(--bad);
+  color: #ffffff;
+}
+.nx3 .n-xs:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nx3 .n-rowacts {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ToolBar & ToolButton */
+.nx3 .n-hbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nx3 .n-hbar-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--brd);
+  margin: 0 4px;
+}
+.nx3 .n-tbtn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--brd);
+  background: var(--bg3);
+  color: var(--tx2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.nx3 .n-tbtn svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+}
+.nx3 .n-tbtn:hover:not(:disabled) {
+  border-color: var(--ac-brd);
+  color: var(--ac);
+  background: var(--ac-dim);
+}
+.nx3 .n-tbtn.danger:hover:not(:disabled) {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: var(--bad);
+  background: rgba(239, 68, 68, 0.12);
+}
+.nx3 .n-tbtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ActionMenu (Lifecycle / Row Actions Dropdown) */
+.nx3 .n-amenu {
+  position: relative;
+  display: inline-flex;
+}
+.nx3 .n-amenu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--brd);
+  background: var(--bg3);
+  color: var(--tx);
+  font: var(--fw-bold) 12px/1 var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.nx3 .n-amenu-btn:hover,
+.nx3 .n-amenu-btn.on {
+  border-color: var(--ac-brd);
+  color: var(--ac);
+}
+.nx3 .n-amenu-btn.t-go {
+  border-color: var(--ac-brd);
+  background: var(--ac-dim);
+  color: var(--ac);
+}
+.nx3 .n-amenu-btn.t-stage,
+.nx3 .n-amenu-btn.t-hold {
+  border-color: rgba(234, 179, 8, 0.35);
+  background: rgba(234, 179, 8, 0.10);
+  color: var(--warn);
+}
+.nx3 .n-amenu-btn.t-done {
+  border-color: rgba(6, 182, 212, 0.35);
+  background: rgba(6, 182, 212, 0.10);
+  color: var(--cyan);
+}
+.nx3 .n-amenu-btn.t-danger {
+  border-color: rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.10);
+  color: var(--bad);
+}
+
+.nx3 .n-amenu-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 240px;
+  background: var(--bg4);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-card);
+  padding: 6px;
+  box-shadow: var(--shadow-pop);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nx3 .n-amenu-item {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  border-radius: var(--r-xs);
+  padding: 8px 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--tx);
+  transition: background 0.12s ease;
+}
+.nx3 .n-amenu-item:hover {
+  background: var(--bg3);
+}
+.nx3 .n-amenu-ic {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  color: var(--tx2);
+  flex-shrink: 0;
+}
+.nx3 .n-amenu-item.t-go .n-amenu-ic,
+.nx3 .n-amenu-item.t-go b { color: var(--ac); }
+.nx3 .n-amenu-item.t-stage .n-amenu-ic,
+.nx3 .n-amenu-item.t-hold .n-amenu-ic,
+.nx3 .n-amenu-item.t-stage b,
+.nx3 .n-amenu-item.t-hold b { color: var(--warn); }
+.nx3 .n-amenu-item.t-done .n-amenu-ic,
+.nx3 .n-amenu-item.t-done b { color: var(--cyan); }
+.nx3 .n-amenu-item.t-danger .n-amenu-ic,
+.nx3 .n-amenu-item.t-danger b { color: var(--bad); }
+.nx3 .n-amenu-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.nx3 .n-amenu-txt b {
+  font: var(--fw-extrabold) 12px/1.2 var(--sans);
+}
+.nx3 .n-amenu-txt span {
+  font: var(--fw-semibold) 11px/1.35 var(--sans);
+  color: var(--tx2);
+}
+
+/* Badges, Chips & Delivery IDs */
+.nx3 .n-bdg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: var(--r-badge);
+  font: var(--fw-extrabold) var(--fs-badge)/1.1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.nx3 .n-bdg.b-g { background: rgba(34, 211, 165, 0.14); color: var(--ac); border: 1px solid rgba(34, 211, 165, 0.28); }
+.nx3 .n-bdg.b-y { background: rgba(234, 179, 8, 0.14); color: var(--warn); border: 1px solid rgba(234, 179, 8, 0.28); }
+.nx3 .n-bdg.b-r { background: rgba(239, 68, 68, 0.14); color: var(--bad); border: 1px solid rgba(239, 68, 68, 0.28); }
+.nx3 .n-bdg.b-c { background: rgba(6, 182, 212, 0.14); color: var(--cyan); border: 1px solid rgba(6, 182, 212, 0.28); }
+.nx3 .n-bdg.b-o { background: rgba(249, 115, 22, 0.14); color: var(--orange); border: 1px solid rgba(249, 115, 22, 0.28); }
+.nx3 .n-bdg.b-p { background: rgba(168, 85, 247, 0.14); color: var(--purple); border: 1px solid rgba(168, 85, 247, 0.28); }
+.nx3 .n-bdg.b-pk { background: rgba(236, 72, 153, 0.14); color: var(--pink); border: 1px solid rgba(236, 72, 153, 0.28); }
+.nx3 .n-bdg.b-m { background: var(--bg3); color: var(--tx2); border: 1px solid var(--brd); }
+.nx3 .n-bdg.b-ext { background: rgba(96, 165, 250, 0.14); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.28); }
+
+.nx3.light .n-bdg.b-g { color: #0b8a67; }
+.nx3.light .n-bdg.b-y { color: #a16207; }
+.nx3.light .n-bdg.b-r { color: #dc2626; }
+.nx3.light .n-bdg.b-c { color: #0e7490; }
+.nx3.light .n-bdg.b-p { color: #7e22ce; }
+
+.nx3 .n-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--r-chip);
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  color: var(--tx2);
+  font: var(--fw-bold) 11px/1.2 var(--mono);
+  white-space: nowrap;
+}
+.nx3 .n-chip.link {
+  cursor: pointer;
+}
+.nx3 .n-chip.link:hover {
+  border-color: var(--ac-brd);
+  color: var(--ac);
+}
+
+.nx3 .n-delb-wrap {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.nx3 .n-delb {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: var(--r-badge);
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  color: var(--purple);
+  font: var(--fw-bold) 10.5px/1.2 var(--mono);
+}
+
+/* Avatars */
+.nx3 .n-avt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-xs);
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  color: var(--tx);
+  font: var(--fw-extrabold) 10.5px/1 var(--sans);
+  flex-shrink: 0;
+}
+.nx3 .n-avt.av-pm { background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.35); color: var(--purple); }
+.nx3 .n-avt.av-sme { background: rgba(249, 115, 22, 0.16); border-color: rgba(249, 115, 22, 0.35); color: var(--orange); }
+.nx3 .n-avt.av-trainer { background: var(--ac-dim); border-color: var(--ac-brd); color: var(--ac); }
+.nx3 .n-avt.av-ta { background: rgba(6, 182, 212, 0.16); border-color: rgba(6, 182, 212, 0.35); color: var(--cyan); }
+.nx3 .n-avt.av-admin { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.35); color: var(--bad); }
+.nx3 .n-avs { display: inline-flex; align-items: center; }
+.nx3 .n-avs .n-avt + .n-avt { margin-left: -6px; }
+
+/* ============================================================================
+   DATA TABLES, SEARCH, EMPTY, NOTES, LIVE BADGE, ACTIVITY TRAIL
+   ============================================================================ */
+.nx3 .n-tbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.nx3 .n-tbar-x {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nx3 .n-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  height: 34px;
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-input);
+  min-width: 220px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.nx3 .n-search:focus-within {
+  border-color: var(--ac);
+  box-shadow: var(--shadow-focus);
+}
+.nx3 .n-search svg {
+  width: 15px;
+  height: 15px;
+  color: var(--tx3);
+}
+.nx3 .n-search input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tx);
+  font: var(--fw-semibold) 12.5px/1 var(--sans);
+  width: 100%;
+}
+.nx3 .n-search input::placeholder {
+  color: var(--tx3);
+}
+
+.nx3 .n-tw {
+  width: 100%;
+  overflow-x: auto;
+}
+.nx3 .n-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--fs-body);
+}
+.nx3 .n-tbl thead th {
+  padding: 10px 12px;
+  font: var(--fw-extrabold) var(--fs-label)/1.1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  color: var(--tx2);
+  border-bottom: 2px solid var(--brd);
+  white-space: nowrap;
+  user-select: none;
+}
+.nx3 .n-tbl thead th.sorted {
+  color: var(--ac);
+}
+.nx3 .n-tbl thead th .sort {
+  margin-left: 5px;
+  opacity: 0.45;
+  font-size: 10px;
+}
+.nx3 .n-tbl thead th.sorted .sort {
+  opacity: 1;
+}
+.nx3 .n-tbl tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--brd);
+  color: var(--tx);
+  vertical-align: middle;
+}
+.nx3 .n-tbl.n-dense tbody td {
+  padding: 8px 10px;
+}
+.nx3 .n-tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+.nx3 .n-tbl tbody tr:hover td {
+  background: var(--bg3);
+}
+.nx3 .n-tbl tbody tr.click {
+  cursor: pointer;
+}
+.nx3 .n-ta-r {
+  text-align: right !important;
+}
+
+.nx3 .n-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.nx3 .n-tm {
+  font: var(--fw-extrabold) 13px/1.3 var(--sans);
+  color: var(--tx);
+}
+.nx3 .n-ts {
+  font: var(--fw-semibold) 11px/1.35 var(--sans);
+  color: var(--tx2);
+}
+.nx3 .n-trunc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nx3 .n-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nx3 .n-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  margin-top: 4px;
+  border-top: 1px solid var(--brd);
+  font: var(--fw-semibold) 12px/1 var(--sans);
+  color: var(--tx2);
+}
+.nx3 .n-pager-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.nx3 .n-pager-btns button {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--brd);
+  background: var(--bg3);
+  color: var(--tx);
+  cursor: pointer;
+}
+.nx3 .n-pager-btns button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nx3 .n-empty-state {
+  padding: 36px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.nx3 .n-empty-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-nav);
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  color: var(--tx3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nx3 .n-empty-ic svg {
+  width: 20px;
+  height: 20px;
+}
+.nx3 .n-empty-t {
+  font: var(--fw-extrabold) 14px/1.2 var(--sans);
+  color: var(--tx);
+}
+.nx3 .n-empty-h {
+  font: var(--fw-semibold) 12.5px/1.4 var(--sans);
+  color: var(--tx2);
+  max-width: 380px;
+}
+
+.nx3 .n-note {
+  padding: 11px 14px;
+  border-radius: var(--r-nav);
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  border-left: 3px solid var(--ac);
+  font: var(--fw-semibold) 12.5px/1.45 var(--sans);
+  color: var(--tx2);
+}
+.nx3 .n-note.danger {
+  border-left-color: var(--bad);
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--bad);
+}
+
+/* Live Badge & Pulse */
+.nx3 .n-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: var(--r-pill);
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  font: var(--fw-extrabold) 11px/1 var(--mono);
+  color: var(--tx);
+}
+.nx3 .n-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ac);
+  box-shadow: 0 0 8px var(--ac);
+  animation: n-pulse-dot 1.8s ease-in-out infinite;
+}
+.nx3 .n-live-dot.stale {
+  background: var(--warn);
+  box-shadow: none;
+  animation: none;
+}
+.nx3 .n-live-sub {
+  color: var(--tx2);
+  font-weight: var(--fw-semibold);
+}
+
+/* Bars & Activity Trail */
+.nx3 .n-bar {
+  height: 7px;
+  width: 100%;
+  background: var(--bg3);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  border: 1px solid var(--brd);
+}
+.nx3 .n-bar i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--ac-deep), var(--ac));
+}
+
+.nx3 .n-trail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nx3 .n-trail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.nx3 .n-trail-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.nx3 .n-trail-main {
+  font: var(--fw-semibold) 12.5px/1.35 var(--sans);
+  color: var(--tx);
+}
+
+/* ============================================================================
+   FORMS: Field, Input, Select, SegField, Toggle
+   ============================================================================ */
+.nx3 .n-fgrid {
+  display: grid;
+  gap: 14px;
+}
+.nx3 .n-fgrid.c2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.nx3 .n-fgrid.c3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.nx3 .n-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nx3 .n-field.span-all {
+  grid-column: 1 / -1;
+}
+.nx3 .n-field.span2 {
+  grid-column: span 2;
+}
+.nx3 .n-fl {
+  font: var(--fw-extrabold) var(--fs-label)/1.1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-label);
+  color: var(--tx2);
+}
+
+.nx3 .n-inp {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--r-input);
+  border: 1px solid var(--brd);
+  background: var(--bg3);
+  color: var(--tx);
+  font: var(--fw-semibold) var(--fs-ui)/1.35 var(--sans);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.nx3 .n-inp:focus {
+  border-color: var(--ac);
+  box-shadow: var(--shadow-focus);
+}
+.nx3 .n-inp::placeholder {
+  color: var(--tx3);
+}
+
+.nx3 .n-sel {
+  position: relative;
+  width: 100%;
+}
+.nx3 .n-sel-btn {
+  width: 100%;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--r-input);
+  border: 1px solid var(--brd);
+  background: var(--bg3);
+  color: var(--tx);
+  font: var(--fw-semibold) var(--fs-ui)/1.35 var(--sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.nx3 .n-sel-btn:hover:not(:disabled) {
+  border-color: var(--brd2, rgba(255, 255, 255, 0.18));
+}
+.nx3 .n-sel-btn.disabled,
+.nx3 .n-sel-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.nx3 .n-sel-btn .lbl {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.nx3 .n-sel-btn .lbl.placeholder {
+  color: var(--tx3);
+  font-weight: var(--fw-medium, 500);
+}
+.nx3 .n-sel-pre {
+  font: var(--fw-bold) 11px/1 var(--mono);
+  color: var(--tx3);
+  flex-shrink: 0;
+}
+.nx3 .n-sel-btn .cv,
+.nx3 .n-sel-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--tx3);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.nx3 .n-sel-btn.open .cv {
+  transform: rotate(180deg);
+  color: var(--ac);
+}
+.nx3 .n-sel-btn.open,
+.nx3 .n-sel-btn:focus-visible {
+  border-color: var(--ac);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+.nx3 .n-sel-pop {
+  background: var(--bg4);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-card);
+  padding: 6px;
+  box-shadow: var(--shadow-pop);
+  z-index: 120;
+}
+.nx3 .n-sel-search {
+  padding: 4px 4px 8px;
+}
+.nx3 .n-sel-search input {
+  width: 100%;
+  padding: 6px 9px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--brd);
+  background: var(--bg3);
+  color: var(--tx);
+  font: var(--fw-semibold) 12px/1.2 var(--sans);
+  outline: none;
+}
+.nx3 .n-sel-list {
+  max-height: 230px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nx3 .n-sel-opt {
+  padding: 7px 10px;
+  border-radius: var(--r-xs);
+  font: var(--fw-semibold) 12.5px/1.25 var(--sans);
+  color: var(--tx);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nx3 .n-sel-opt-main {
+  font-weight: 700;
+  color: inherit;
+}
+.nx3 .n-sel-opt-sub {
+  font-size: 11px;
+  color: var(--tx3);
+  font-family: var(--mono);
+}
+.nx3 .n-sel-opt:hover {
+  background: var(--bg3);
+}
+.nx3 .n-sel-opt.sel {
+  background: var(--ac-dim);
+  color: var(--ac);
+}
+.nx3 .n-sel-opt.sel .n-sel-opt-sub {
+  color: var(--ac);
+  opacity: 0.85;
+}
+.nx3 .n-sel-opt.none {
+  color: var(--tx3);
+  cursor: default;
+}
+
+.nx3 .n-segf {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-input);
+  gap: 2px;
+}
+.nx3 .n-segf button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--tx2);
+  font: var(--fw-bold) 12px/1 var(--sans);
+  padding: 7px 10px;
+  border-radius: var(--r-xs);
+  cursor: pointer;
+}
+.nx3 .n-segf button.on {
+  background: var(--ac);
+  color: var(--on-ac);
+  font-weight: var(--fw-extrabold);
+}
+
+.nx3 .n-tgl {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+}
+.nx3 .n-tgl input {
+  display: none;
+}
+.nx3 .n-tgl-track {
+  width: 36px;
+  height: 20px;
+  border-radius: var(--r-pill);
+  background: var(--bg3);
+  border: 1px solid var(--brd);
+  position: relative;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.nx3 .n-tgl-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--tx2);
+  transition: transform 0.18s ease, background 0.15s ease;
+}
+.nx3 .n-tgl input:checked + .n-tgl-track {
+  background: var(--ac-dim);
+  border-color: var(--ac);
+}
+.nx3 .n-tgl input:checked + .n-tgl-track .n-tgl-knob {
+  transform: translateX(16px);
+  background: var(--ac);
+}
+.nx3 .n-tgl-lbl {
+  font: var(--fw-bold) 12.5px/1.2 var(--sans);
+  color: var(--tx);
+}
+
+/* ============================================================================
+   OVERLAYS: Modal & Toast
+   ============================================================================ */
+.nx3 .n-mov {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: var(--blur-overlay);
+  -webkit-backdrop-filter: var(--blur-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 120;
+  animation: n-fade 0.2s ease both;
+}
+.nx3 .n-modal {
+  position: relative;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg2);
+  border: 1px solid var(--brd);
+  border-radius: var(--r-modal);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-pop);
+}
+.nx3 .n-modal.sm { max-width: 440px; }
+.nx3 .n-modal.md { max-width: 560px; }
+.nx3 .n-modal.lg { max-width: 740px; }
+.nx3 .n-modal.xl { max-width: 960px; }
+
+.nx3 .n-m-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--brd);
+  background: var(--bg3);
+  color: var(--tx2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.nx3 .n-m-close:hover {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--bad);
+}
+.nx3 .n-m-eyebrow {
+  font: var(--fw-extrabold) 10.5px/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-micro);
+  color: var(--ac);
+  margin-bottom: 6px;
+}
+.nx3 .n-m-title {
+  font: var(--fw-black) var(--fs-modal-title)/1.25 var(--sans);
+  color: var(--tx);
+  padding-right: 36px;
+}
+.nx3 .n-m-sub {
+  margin-top: 4px;
+  margin-bottom: 18px;
+  font: var(--fw-semibold) 13px/1.45 var(--sans);
+  color: var(--tx2);
+}
+.nx3 .n-m-act {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--brd);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nx3 .n-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 150;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: var(--r-card);
+  background: var(--bg4);
+  border: 1px solid var(--ac-brd);
+  color: var(--tx);
+  font: var(--fw-bold) 13px/1.35 var(--sans);
+  box-shadow: var(--shadow-pop);
+  cursor: pointer;
+  animation: n-fade 0.25s ease both;
+}
+.nx3 .n-toast svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ac);
+}
+.nx3 .n-toast.danger {
+  border-color: rgba(239, 68, 68, 0.45);
+}
+.nx3 .n-toast.danger svg {
+  color: var(--bad);
+}
+
+/* ============================================================================
+   NEXUS BOLT LOADER (tokens/loader.css)
+   ============================================================================ */
+.nx3 .ql-loader {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.nx3 .ql-loader.ql-full {
+  position: fixed;
+  inset: 0;
+  background: var(--stage-bg);
+  z-index: 200;
+}
+.nx3 .ql-bolt-svg {
+  width: var(--size, 72px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 var(--glow, 10px) var(--neon));
+}
+.nx3 .ql-track {
+  fill: none;
+  stroke: var(--neon);
+  stroke-width: 4;
+  opacity: var(--track-op);
+  stroke-linejoin: round;
+}
+.nx3 .ql-fill {
+  fill: var(--neon);
+  opacity: 0;
+  animation: ql-fill var(--loop) ease-in-out infinite;
+}
+.nx3 .ql-draw {
+  fill: none;
+  stroke: var(--draw-stroke);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len, 560);
+  stroke-dashoffset: var(--len, 560);
+  animation: ql-draw var(--loop) cubic-bezier(0.55, 0.05, 0.25, 1) infinite;
+}
+.nx3 .ql-pulse {
+  fill: none;
+  stroke: var(--neon-soft);
+  stroke-width: 2;
+  opacity: 0;
+  transform-origin: center;
+  animation: ql-pulse var(--loop) ease-out infinite;
+}
+.nx3 .ql-pulse.p2 {
+  animation-delay: 0.25s;
+}
+.nx3 .ql-loader-label {
+  font: var(--fw-bold) 12.5px/1.3 var(--mono);
+  color: var(--tx2);
+  letter-spacing: 0.04em;
+}
+.nx3 .n-pageloader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Skeleton */
+.nx3 .n-skel {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--bg3) 25%, var(--bg4) 50%, var(--bg3) 75%);
+  background-size: 200% 100%;
+  animation: n-shim 1.4s ease-in-out infinite;
+}
+
+/* ============================================================================
+   NEXUS COMMAND TOPBAR & TAB STRIP
+   ============================================================================ */
+.nx3 .n-topbar {
+  height: 54px;
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--brd);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 40;
+}
+
+.nx3 .n-tabbar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--brd);
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  z-index: 35;
+}
+
+/* ============================================================================
+   HARMONIZED THEME BRIDGE FOR TAILWIND SUB-COMPONENTS (Dark & Light)
+   Ensures all legacy utility-styled modals & inner cards adopt Nexus tokens
+   ============================================================================ */
+.nx3 .bg-slate-950,
+.nx3 .bg-slate-950\/95,
+.nx3 .bg-slate-950\/90,
+.nx3 .bg-slate-950\/80,
+.nx3 .bg-slate-950\/70,
+.nx3 .bg-slate-950\/60 {
+  background-color: var(--bg3) !important;
+}
+.nx3 .bg-slate-900,
+.nx3 .bg-slate-900\/95,
+.nx3 .bg-slate-900\/90,
+.nx3 .bg-slate-900\/80,
+.nx3 .bg-slate-900\/70,
+.nx3 .bg-slate-900\/60,
+.nx3 .bg-slate-900\/50,
+.nx3 .bg-slate-900\/40 {
+  background-color: var(--bg2) !important;
+}
+.nx3 .bg-slate-800,
+.nx3 .bg-slate-800\/90,
+.nx3 .bg-slate-800\/80,
+.nx3 .bg-slate-800\/60 {
+  background-color: var(--bg3) !important;
+}
+.nx3 .border-slate-800,
+.nx3 .border-slate-800\/90,
+.nx3 .border-slate-800\/80,
+.nx3 .border-slate-700,
+.nx3 .border-slate-700\/80,
+.nx3 .border-slate-700\/60 {
+  border-color: var(--brd) !important;
+}
+.nx3 .text-white,
+.nx3 .text-slate-100,
+.nx3 .text-slate-200 {
+  color: var(--tx) !important;
+}
+.nx3 .text-slate-300,
+.nx3 .text-slate-400 {
+  color: var(--tx2) !important;
+}
+.nx3 .text-slate-500 {
+  color: var(--tx3) !important;
+}
+.nx3 .bg-cyan-400,
+.nx3 .bg-cyan-500,
+.nx3 .bg-emerald-500,
+.nx3 .bg-indigo-600 {
+  background-color: var(--ac) !important;
+  color: var(--on-ac) !important;
+}
+.nx3 .bg-cyan-400:hover,
+.nx3 .bg-cyan-500:hover,
+.nx3 .hover\:bg-cyan-300:hover,
+.nx3 .hover\:bg-indigo-500:hover {
+  background-color: var(--ac-deep) !important;
+  color: #ffffff !important;
+}
+.nx3 .text-cyan-400,
+.nx3 .text-cyan-300,
+.nx3 .text-emerald-400,
+.nx3 .text-emerald-300 {
+  color: var(--ac) !important;
+}
+.nx3.light .text-cyan-400,
+.nx3.light .text-cyan-300,
+.nx3.light .text-emerald-400,
+.nx3.light .text-emerald-300 {
+  color: var(--ac-deep) !important;
+}
+.nx3 .border-cyan-400,
+.nx3 .border-cyan-500,
+.nx3 .border-cyan-500\/40,
+.nx3 .border-cyan-800\/50 {
+  border-color: var(--ac-brd) !important;
+}
+.nx3 .bg-cyan-950,
+.nx3 .bg-cyan-950\/60,
+.nx3 .bg-cyan-950\/40,
+.nx3 .bg-cyan-500\/20,
+.nx3 .bg-emerald-950,
+.nx3 .bg-emerald-950\/50,
+.nx3 .bg-emerald-500\/20,
+.nx3 .bg-indigo-950,
+.nx3 .bg-indigo-950\/60 {
+  background-color: var(--ac-dim) !important;
+}
+
+/* ============================================================================
+   KEYFRAMES & REDUCED MOTION
+   ============================================================================ */
+@keyframes n-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes n-shim {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes n-pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+@keyframes nx-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ql-draw {
+  0% { stroke-dashoffset: var(--len, 560); opacity: 0.9; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  75% { stroke-dashoffset: 0; opacity: 0.6; }
+  100% { stroke-dashoffset: calc(var(--len, 560) * -1); opacity: 0.2; }
+}
+@keyframes ql-fill {
+  0%, 35% { opacity: 0; }
+  55% { opacity: 0.22; }
+  85%, 100% { opacity: 0; }
+}
+@keyframes ql-pulse {
+  0%, 40% { opacity: 0; transform: scale(1); }
+  55% { opacity: 0.55; }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx3 *,
+  .nx3 *::before,
+  .nx3 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

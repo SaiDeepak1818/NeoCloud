@@ -1,0 +1,6 @@
+{
+  "name": "NeoCloud - Multi-Cloud Learning & Examination Platform",
+  "description": "Enterprise-grade multi-cloud hands-on learning and examination platform supporting AWS, Azure, GCP, and OCI with Floci emulator runtime and isolated sandboxes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,87 @@
+services:
+  # NeoCloud Fullstack Web Platform
+  neocloud-web:
+    build:
+      context: ../../../
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - FLOCI_AWS_URL=http://floci-aws:4566
+      - FLOCI_AZURE_URL=http://floci-azure:4577
+      - FLOCI_GCP_URL=http://floci-gcp:4588
+      - FLOCI_OCI_URL=http://floci-oci:4599
+      - POSTGRES_URL=postgres://neocloud:neocloud_secret@postgres:5432/neocloud
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+      - floci-aws
+      - floci-azure
+      - floci-gcp
+      - floci-oci
+    networks:
+      - neocloud-network
+
+  # Relational Database
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: neocloud
+      POSTGRES_PASSWORD: neocloud_secret
+      POSTGRES_DB: neocloud
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../../../database/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - neocloud-network
+
+  # Queue and In-Memory Cache
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redisdata:/data
+    networks:
+      - neocloud-network
+
+  # Floci AWS Emulator Container
+  floci-aws:
+    image: localstack/localstack:latest
+    environment:
+      - SERVICES=ec2,s3,iam,sts,cloudwatch
+      - DOCKER_HOST=unix:///var/run/docker.sock
+      - DEBUG=0
+    networks:
+      - neocloud-network
+
+  # Floci Azure Emulator
+  floci-azure:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    command: azurite --blobHost 0.0.0.0 --blobPort 4577
+    networks:
+      - neocloud-network
+
+  # Floci GCP Emulator
+  floci-gcp:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    command: gcloud beta emulators pubsub start --host-port=0.0.0.0:4588
+    networks:
+      - neocloud-network
+
+  # Floci OCI Emulator
+  floci-oci:
+    image: alpine:latest
+    command: /bin/sh -c "nc -lk -p 4599 -e echo -e 'HTTP/1.1 200 OK\r\n\r\n{\"status\":\"healthy\",\"provider\":\"oci\"}'"
+    networks:
+      - neocloud-network
+
+networks:
+  neocloud-network:
+    driver: bridge
+
+volumes:
+  pgdata:
+  redisdata:
